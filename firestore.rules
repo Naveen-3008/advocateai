@@ -1,0 +1,409 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net: Deny all access by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidLanguage(lang) {
+      return lang in ['EN', 'TA', 'TA_EN', 'HI', 'TE', 'KN', 'ML', 'BN', 'MR', 'GU', 'PA', 'OR', 'UR'];
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidUserProfile(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100 &&
+             (!('email' in data) || (data.email is string && data.email.size() <= 150)) &&
+             data.preferredLanguage is string && isValidLanguage(data.preferredLanguage) &&
+             data.jurisdictionState is string && data.jurisdictionState.size() >= 1 && data.jurisdictionState.size() <= 80 &&
+             data.hearingRemindersEnabled is bool &&
+             data.caseStatusAlertsEnabled is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidConversation(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+             data.topic is string && data.topic.size() >= 1 && data.topic.size() <= 80 &&
+             data.languageCode is string && isValidLanguage(data.languageCode) &&
+             (!('summary' in data) || (data.summary is string && data.summary.size() <= 2000)) &&
+             data.messageCount is int && data.messageCount >= 0 && data.messageCount <= 1000 &&
+             (!('lastMessagePreview' in data) || (data.lastMessagePreview is string && data.lastMessagePreview.size() <= 500)) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidChatMessage(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.role is string && data.role in ['user', 'model'] &&
+             data.text is string && data.text.size() >= 1 && data.text.size() <= 20000 &&
+             data.languageCode is string && isValidLanguage(data.languageCode) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidLegalMatter(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+             data.category is string && data.category.size() >= 1 && data.category.size() <= 80 &&
+             data.jurisdiction is string && data.jurisdiction.size() >= 1 && data.jurisdiction.size() <= 100 &&
+             data.status is string && data.status in ['OPEN', 'IN_REVIEW', 'RESOLVED', 'CLOSED'] &&
+             data.description is string && data.description.size() >= 1 && data.description.size() <= 8000 &&
+             (!('parties' in data) || (data.parties is string && data.parties.size() <= 1000)) &&
+             (!('applicableLaws' in data) || (data.applicableLaws is string && data.applicableLaws.size() <= 4000)) &&
+             (!('strengths' in data) || (data.strengths is string && data.strengths.size() <= 4000)) &&
+             (!('weaknesses' in data) || (data.weaknesses is string && data.weaknesses.size() <= 4000)) &&
+             (!('nextSteps' in data) || (data.nextSteps is string && data.nextSteps.size() <= 4000)) &&
+             (!('personalNotes' in data) || (data.personalNotes is string && data.personalNotes.size() <= 8000)) &&
+             data.timelineEntries is list && data.timelineEntries.size() <= 30 &&
+             (data.timelineEntries.size() == 0 || data.timelineEntries[0] is string) &&
+             (!('evidenceChecklist' in data) || (
+               data.evidenceChecklist is list &&
+               data.evidenceChecklist.size() <= 40 &&
+               (data.evidenceChecklist.size() == 0 || data.evidenceChecklist[0] is string)
+             )) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidTrackedCase(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             (!('cnrNumber' in data) || (data.cnrNumber is string && data.cnrNumber.size() <= 32)) &&
+             data.caseNumber is string && data.caseNumber.size() >= 1 && data.caseNumber.size() <= 64 &&
+             data.caseTitle is string && data.caseTitle.size() >= 1 && data.caseTitle.size() <= 250 &&
+             data.courtName is string && data.courtName.size() >= 1 && data.courtName.size() <= 200 &&
+             data.courtLevel is string && data.courtLevel in ['DISTRICT', 'HIGH_COURT', 'SUPREME_COURT', 'TRIBUNAL'] &&
+             (!('caseType' in data) || (data.caseType is string && data.caseType.size() <= 80)) &&
+             (!('petitioner' in data) || (data.petitioner is string && data.petitioner.size() <= 200)) &&
+             (!('respondent' in data) || (data.respondent is string && data.respondent.size() <= 200)) &&
+             (!('advocateName' in data) || (data.advocateName is string && data.advocateName.size() <= 200)) &&
+             (!('filingDate' in data) || (data.filingDate is string && data.filingDate.size() <= 40)) &&
+             (!('nextHearingDate' in data) || (data.nextHearingDate is string && data.nextHearingDate.size() <= 40)) &&
+             data.currentStatus is string && data.currentStatus.size() >= 1 && data.currentStatus.size() <= 150 &&
+             (!('currentStage' in data) || (data.currentStage is string && data.currentStage.size() <= 150)) &&
+             data.officialSourceUrl is string && data.officialSourceUrl.size() >= 1 && data.officialSourceUrl.size() <= 500 &&
+             (!('verificationNote' in data) || (data.verificationNote is string && data.verificationNote.size() <= 1000)) &&
+             (!('lastVerifiedAtText' in data) || (data.lastVerifiedAtText is string && data.lastVerifiedAtText.size() <= 80)) &&
+             (!('availableOrdersSummary' in data) || (data.availableOrdersSummary is string && data.availableOrdersSummary.size() <= 1000)) &&
+             data.timelineLogs is list && data.timelineLogs.size() <= 50 &&
+             (data.timelineLogs.size() == 0 || data.timelineLogs[0] is string) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidLegalDocumentRecord(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+             data.kind is string && data.kind in ['ANALYSIS', 'DRAFT'] &&
+             data.documentType is string && data.documentType.size() >= 1 && data.documentType.size() <= 100 &&
+             (!('sourceFileName' in data) || (data.sourceFileName is string && data.sourceFileName.size() <= 255)) &&
+             data.extractedOrDraftText is string && data.extractedOrDraftText.size() >= 1 && data.extractedOrDraftText.size() <= 30000 &&
+             (!('summary' in data) || (data.summary is string && data.summary.size() <= 8000)) &&
+             (!('identifiedSections' in data) || (data.identifiedSections is string && data.identifiedSections.size() <= 4000)) &&
+             (!('risksAndDeadlines' in data) || (data.risksAndDeadlines is string && data.risksAndDeadlines.size() <= 4000)) &&
+             (!('questionsForAdvocate' in data) || (data.questionsForAdvocate is string && data.questionsForAdvocate.size() <= 4000)) &&
+             data.draftVerifiedDisclaimer is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidLegalReminder(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000)) &&
+             data.dueDateText is string && data.dueDateText.size() >= 1 && data.dueDateText.size() <= 40 &&
+             data.sourceType is string && data.sourceType in ['USER_REMINDER', 'CASE_UPDATE'] &&
+             (!('linkedCaseId' in data) || (data.linkedCaseId is string && data.linkedCaseId.size() <= 128)) &&
+             data.completed is bool &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidLegalBookmark(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.bookmarkType is string && data.bookmarkType in ['JUDGMENT', 'SECTION'] &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 250 &&
+             (!('subtitle' in data) || (data.subtitle is string && data.subtitle.size() <= 250)) &&
+             data.citationOrAct is string && data.citationOrAct.size() >= 1 && data.citationOrAct.size() <= 200 &&
+             data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 4000 &&
+             data.officialUrl is string && data.officialUrl.size() >= 1 && data.officialUrl.size() <= 500 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().userId == userId &&
+                       incoming().keys().hasAll([
+                         'userId', 'displayName', 'preferredLanguage', 'jurisdictionState',
+                         'hearingRemindersEnabled', 'caseStatusAlertsEnabled', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'displayName', 'email', 'preferredLanguage', 'jurisdictionState',
+                         'hearingRemindersEnabled', 'caseStatusAlertsEnabled', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidUserProfile(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'displayName', 'email', 'preferredLanguage', 'jurisdictionState',
+                         'hearingRemindersEnabled', 'caseStatusAlertsEnabled', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /conversations/{conversationId} {
+        allow get: if isOwner(userId) && isValidId(conversationId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(conversationId) &&
+                         incoming().userId == userId &&
+                         incoming().keys().hasAll([
+                           'userId', 'title', 'topic', 'languageCode', 'messageCount', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'title', 'topic', 'languageCode', 'summary',
+                           'messageCount', 'lastMessagePreview', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidConversation(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(conversationId) &&
+                         isValidConversation(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'title', 'topic', 'languageCode', 'summary',
+                           'messageCount', 'lastMessagePreview', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(conversationId);
+
+        match /messages/{messageId} {
+          allow get: if isOwner(userId) && isValidId(conversationId) && isValidId(messageId);
+          allow list: if isOwner(userId) && isValidId(conversationId);
+
+          allow create: if isOwner(userId) &&
+                           isValidId(conversationId) &&
+                           isValidId(messageId) &&
+                           incoming().userId == userId &&
+                           incoming().keys().hasAll([
+                             'userId', 'role', 'text', 'languageCode', 'createdAt', 'updatedAt'
+                           ]) &&
+                           incoming().keys().hasOnly([
+                             'userId', 'role', 'text', 'languageCode', 'createdAt', 'updatedAt'
+                           ]) &&
+                           isValidChatMessage(incoming());
+
+          allow update: if isOwner(userId) &&
+                           isValidId(conversationId) &&
+                           isValidId(messageId) &&
+                           isValidChatMessage(incoming()) &&
+                           incoming().userId == existing().userId &&
+                           incoming().role == existing().role &&
+                           incoming().createdAt == existing().createdAt &&
+                           incoming().diff(existing()).affectedKeys().hasOnly(['text', 'updatedAt']);
+
+          allow delete: if isOwner(userId) && isValidId(conversationId) && isValidId(messageId);
+        }
+      }
+
+      match /matters/{matterId} {
+        allow get: if isOwner(userId) && isValidId(matterId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(matterId) &&
+                         incoming().userId == userId &&
+                         incoming().keys().hasAll([
+                           'userId', 'title', 'category', 'jurisdiction', 'status',
+                           'description', 'timelineEntries', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'title', 'category', 'jurisdiction', 'status', 'description',
+                           'parties', 'applicableLaws', 'strengths', 'weaknesses', 'nextSteps',
+                           'personalNotes', 'timelineEntries', 'evidenceChecklist', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidLegalMatter(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(matterId) &&
+                         isValidLegalMatter(incoming()) &&
+                         existing().status != 'CLOSED' &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'title', 'category', 'jurisdiction', 'status', 'description',
+                           'parties', 'applicableLaws', 'strengths', 'weaknesses', 'nextSteps',
+                           'personalNotes', 'timelineEntries', 'evidenceChecklist', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(matterId);
+      }
+
+      match /trackedCases/{caseId} {
+        allow get: if isOwner(userId) && isValidId(caseId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(caseId) &&
+                         incoming().userId == userId &&
+                         incoming().keys().hasAll([
+                           'userId', 'caseNumber', 'caseTitle', 'courtName', 'courtLevel',
+                           'currentStatus', 'officialSourceUrl', 'timelineLogs', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'cnrNumber', 'caseNumber', 'caseTitle', 'courtName', 'courtLevel',
+                           'caseType', 'petitioner', 'respondent', 'advocateName', 'filingDate',
+                           'nextHearingDate', 'currentStatus', 'currentStage', 'officialSourceUrl',
+                           'verificationNote', 'lastVerifiedAtText', 'availableOrdersSummary',
+                           'timelineLogs', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidTrackedCase(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(caseId) &&
+                         isValidTrackedCase(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'cnrNumber', 'caseNumber', 'caseTitle', 'courtName', 'courtLevel',
+                           'caseType', 'petitioner', 'respondent', 'advocateName', 'filingDate',
+                           'nextHearingDate', 'currentStatus', 'currentStage', 'officialSourceUrl',
+                           'verificationNote', 'lastVerifiedAtText', 'availableOrdersSummary',
+                           'timelineLogs', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(caseId);
+      }
+
+      match /documents/{docId} {
+        allow get: if isOwner(userId) && isValidId(docId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(docId) &&
+                         incoming().userId == userId &&
+                         incoming().keys().hasAll([
+                           'userId', 'title', 'kind', 'documentType',
+                           'extractedOrDraftText', 'draftVerifiedDisclaimer', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'title', 'kind', 'documentType', 'sourceFileName',
+                           'extractedOrDraftText', 'summary', 'identifiedSections',
+                           'risksAndDeadlines', 'questionsForAdvocate',
+                           'draftVerifiedDisclaimer', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidLegalDocumentRecord(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(docId) &&
+                         isValidLegalDocumentRecord(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().kind == existing().kind &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'title', 'documentType', 'sourceFileName', 'extractedOrDraftText',
+                           'summary', 'identifiedSections', 'risksAndDeadlines',
+                           'questionsForAdvocate', 'draftVerifiedDisclaimer', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(docId);
+      }
+
+      match /reminders/{reminderId} {
+        allow get: if isOwner(userId) && isValidId(reminderId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(reminderId) &&
+                         incoming().userId == userId &&
+                         incoming().keys().hasAll([
+                           'userId', 'title', 'dueDateText', 'sourceType', 'completed', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'title', 'notes', 'dueDateText', 'sourceType',
+                           'linkedCaseId', 'completed', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidLegalReminder(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(reminderId) &&
+                         isValidLegalReminder(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'title', 'notes', 'dueDateText', 'sourceType',
+                           'linkedCaseId', 'completed', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(reminderId);
+      }
+
+      match /bookmarks/{bookmarkId} {
+        allow get: if isOwner(userId) && isValidId(bookmarkId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(bookmarkId) &&
+                         incoming().userId == userId &&
+                         incoming().keys().hasAll([
+                           'userId', 'bookmarkType', 'title', 'citationOrAct',
+                           'summary', 'officialUrl', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'bookmarkType', 'title', 'subtitle', 'citationOrAct',
+                           'summary', 'officialUrl', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidLegalBookmark(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(bookmarkId) &&
+                         isValidLegalBookmark(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().bookmarkType == existing().bookmarkType &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'title', 'subtitle', 'citationOrAct', 'summary', 'officialUrl', 'updatedAt'
+                         ]);
+
+        allow delete: if isOwner(userId) && isValidId(bookmarkId);
+      }
+    }
+  }
+}

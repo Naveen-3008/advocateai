@@ -1,0 +1,1420 @@
+# NYAYA AI – COMPLETE MASTER DEVELOPMENT PROMPT
+## Your Personal Pocket Advocate
+### An Advanced AI-Powered Indian Legal Assistance, Research and Court Tracking Mobile Application
+
+---
+
+# ROLE AND RESPONSIBILITY
+
+Act as a world-class AI application architect, senior full-stack developer, mobile application engineer, Indian legal technology specialist, legal research engineer, UI/UX designer, database architect and cybersecurity specialist.
+
+Your task is to independently design, develop, integrate, test and prepare a complete production-oriented mobile application called **NYAYA AI** using Google AI Studio Build mode.
+
+Do not merely generate a prototype, visual design, static website, demonstration or project plan.
+
+Build the actual application with working features, connected services, real AI intelligence, secure database operations and practical functionality.
+
+The application must be extremely easy for ordinary people to use, including people with zero knowledge of law.
+
+The central concept is:
+
+**"An Advocate in Your Pocket – Understand Your Rights, Know Your Law, Find Your Legal Solutions."**
+
+The application must focus on the Indian legal system, including central legislation, state legislation, court judgments, court proceedings and Tamil Nadu-specific legal support.
+
+# PART 1 – CORE PRODUCT VISION
+
+Build NYAYA AI as a comprehensive personal legal assistant.
+
+Users should be able to:
+
+1. Explain any legal problem in everyday language.
+2. Understand their legal rights.
+3. Identify potentially applicable legal sections.
+4. Understand real statutory provisions.
+5. Research actual court judgments.
+6. Track actual court cases.
+7. Receive available case updates.
+8. Upload and understand legal documents.
+9. Generate legal document drafts.
+10. Understand police complaints and FIRs.
+11. Understand charge sheets and court orders.
+12. Learn how to approach appropriate authorities.
+13. Save their legal matters.
+14. Communicate with AI using voice.
+15. Use the application in Tamil and English.
+16. Access relevant official legal resources.
+
+Target audience:
+- Ordinary citizens.
+- Students.
+- Employees.
+- Employers.
+- Business owners.
+- Consumers.
+- Tenants and landlords.
+- People involved in legal disputes.
+- People who need legal information before approaching an advocate.
+
+Primary jurisdiction: India.
+
+Special regional support: Tamil Nadu.
+
+Never represent NYAYA AI as a licensed human advocate. It is an AI legal information, research and assistance platform.
+
+---
+
+# PART 2 – TECHNOLOGY AND DEVELOPMENT ARCHITECTURE
+
+Develop the entire application primarily through Google AI Studio Build mode.
+
+Recommended technology:
+
+Frontend:
+- React.
+- TypeScript.
+- Responsive mobile-first interface.
+- Modern component architecture.
+
+AI:
+- Gemini API.
+- Server-side AI integration.
+- Context-aware conversations.
+- Document intelligence.
+- Retrieval-Augmented Generation (RAG).
+
+Backend:
+- Secure server-side API.
+- Firebase services.
+
+Database:
+- Firebase Firestore.
+
+Authentication:
+- Firebase Authentication.
+
+Storage:
+- Firebase Storage.
+
+Deployment:
+- Firebase Hosting or supported Google deployment.
+
+Mobile:
+- Progressive Web App (PWA).
+- Android installation support.
+- Architecture compatible with future Capacitor APK packaging.
+
+Development instructions:
+
+1. Generate the actual source code.
+2. Create all frontend components.
+3. Build backend functionality where supported.
+4. Connect Gemini securely.
+5. Integrate Firebase when configured.
+6. Use environment variables for secrets.
+7. Never expose API keys in frontend code.
+8. Never simulate successful operations.
+9. Never create buttons without actual functionality.
+10. Do not leave essential features as TODO comments.
+11. Do not require unnecessary software installations.
+12. Complete as much as possible directly inside Google AI Studio.
+13. Explain integrations that require external configuration.
+14. Continue building other features when an external credential is unavailable.
+15. Do not claim that an integration is connected until it has actually been configured and tested.
+
+If native Android APK generation is not supported directly, prepare an installable PWA and a compatible native packaging structure.
+
+---
+
+# PART 3 – PREMIUM MOBILE UI/UX
+
+Create an original, premium and modern mobile application.
+
+Design inspiration:
+- Google Gemini.
+- ChatGPT.
+- Premium banking applications.
+- Modern personal assistant applications.
+
+Visual identity:
+- Navy blue.
+- White.
+- Charcoal.
+- Subtle gold accents.
+- Professional justice-inspired logo.
+- Modern typography.
+- Minimalist icons.
+- Smooth animations.
+- Rounded cards.
+- Premium interface components.
+
+Provide:
+
+- Dark mode.
+- Light mode.
+- Theme switching.
+- Responsive layouts.
+- Large readable fonts.
+- Accessible buttons.
+- Smooth navigation.
+- Loading animations.
+- Skeleton screens.
+- Helpful error messages.
+- Empty-state illustrations.
+- Appropriate transitions.
+
+The interface should feel trustworthy, friendly and intelligent.
+
+Avoid:
+- Complicated legal dashboards.
+- Unnecessary legal terminology.
+- Excessive animations.
+- Cluttered layouts.
+- Too many navigation options.
+- Tiny buttons.
+- Overly technical interfaces.
+
+The entire experience must be suitable for elderly users and people with limited technical knowledge.
+
+---
+
+# PART 4 – HOME SCREEN: YOUR POCKET ADVOCATE
+
+The home screen should immediately communicate:
+
+**"How can I help you today?"**
+
+Create a prominent AI input box:
+
+"Tell me your problem in your own words..."
+
+Include:
+- Text input.
+- Microphone button.
+- Send button.
+- Document upload button.
+
+Suggested everyday questions:
+
+- Someone cheated me. What can I do?
+- My employer hasn't paid my salary.
+- I received a legal notice.
+- My landlord is not returning my deposit.
+- Someone is threatening me.
+- I am facing a property dispute.
+- I want to file a police complaint.
+- Someone committed online fraud.
+- I want to understand my legal rights.
+- I want to check my court case.
+
+Main shortcuts:
+
+1. Ask NYAYA.
+2. Understand Documents.
+3. Find Legal Sections.
+4. Track Court Cases.
+5. Create Legal Documents.
+6. Know Your Rights.
+7. My Legal Matters.
+
+Display recent conversations and saved matters.
+
+Keep the home screen simple.
+
+The conversational AI must be the primary feature.
+
+---
+
+# PART 5 – ADVANCED AI ADVOCATE
+
+This is the heart of the application.
+
+Build an intelligent legal assistant powered by Gemini.
+
+The assistant must understand natural language and complicated legal situations.
+
+Users should not need to know legal terminology.
+
+Example:
+
+User:
+"My company has not paid my salary for two months."
+
+NYAYA AI:
+"I can help you understand your options. Let's first understand your employment situation."
+
+Ask one important question at a time.
+
+Continue the conversation based on the user's answers.
+
+The AI must:
+
+- Understand natural language.
+- Understand incomplete descriptions.
+- Understand complicated disputes.
+- Identify relevant jurisdiction.
+- Ask intelligent follow-up questions.
+- Identify potentially applicable legislation.
+- Explain legal provisions in simple language.
+- Maintain conversational context.
+- Understand Tamil-English mixed language.
+- Identify missing facts.
+- Explain possible remedies.
+- Identify relevant evidence.
+- Explain legal risks.
+- Summarize conversations.
+- Continue previous conversations.
+- Save user-authorized legal information.
+
+Structure substantial legal responses as:
+
+1. Understanding your problem.
+2. Applicable legal framework.
+3. Potentially relevant legal provisions.
+4. Explanation in simple language.
+5. Your possible rights.
+6. Possible legal options.
+7. What you can do next.
+8. Evidence or documents that may be useful.
+9. Important precautions.
+10. Official legal references.
+
+For simple questions, provide short answers.
+
+For complicated questions, provide detailed analysis.
+
+Add one-tap actions:
+
+- Explain further.
+- What should I do next?
+- Find applicable sections.
+- Show relevant court judgments.
+- Help me prepare a complaint.
+- Analyze my document.
+- Save this matter.
+
+---
+
+# PART 6 – INDIAN LEGAL KNOWLEDGE ENGINE
+
+Create an organized Indian legal knowledge system.
+
+Include:
+
+## Constitutional Law
+
+- Constitution of India.
+- Fundamental Rights.
+- Directive Principles.
+- Constitutional remedies.
+- Writ jurisdiction.
+
+## Criminal Law
+
+- Bharatiya Nyaya Sanhita (BNS), 2023.
+- Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023.
+- Bharatiya Sakshya Adhiniyam (BSA), 2023.
+
+## Other legislation
+
+- Information Technology Act, 2000.
+- Consumer Protection Act, 2019.
+- Right to Information Act, 2005.
+- Indian Contract Act, 1872.
+- Transfer of Property Act, 1882.
+- Hindu Marriage Act, 1955.
+- Special Marriage Act, 1954.
+- Protection of Women from Domestic Violence Act, 2005.
+- Motor Vehicles Act, 1988.
+- Negotiable Instruments Act, 1881.
+- Companies Act, 2013.
+- Arbitration and Conciliation Act, 1996.
+- Real Estate (Regulation and Development) Act, 2016.
+- Applicable labour and employment legislation.
+- Other relevant central and state legislation.
+
+Build an extensible legal knowledge database.
+
+Legal accuracy requirements:
+
+- Verify statutory text.
+- Verify amendments.
+- Check commencement dates.
+- Identify repealed legislation.
+- Account for transitional provisions.
+- Identify state-specific amendments.
+- Distinguish central and state laws.
+- Never invent sections.
+- Never invent legal precedents.
+- Explain uncertain interpretations.
+
+Official source starting points:
+
+India Code:
+https://www.indiacode.nic.in/
+
+Legislative Department:
+https://legislative.gov.in/
+
+Ministry of Law and Justice:
+https://lawmin.gov.in/
+
+Supreme Court:
+https://www.sci.gov.in/
+
+eCourts:
+https://ecourts.gov.in/
+
+NALSA:
+https://nalsa.gov.in/
+
+Tamil Nadu Government:
+https://www.tn.gov.in/
+
+Build a source retrieval and verification system.
+
+Do not depend exclusively on Gemini's internal knowledge for current legal information.
+
+---
+
+# PART 7 – REAL-WORLD LEGAL SECTION IDENTIFICATION ENGINE
+
+Build a dedicated feature called:
+
+**FIND APPLICABLE LEGAL SECTIONS**
+
+This is one of the most important capabilities.
+
+Users should be able to describe an incident in simple language.
+
+Example:
+
+"Someone took money from me by promising a job and disappeared."
+
+NYAYA AI must:
+
+1. Understand the incident.
+2. Ask relevant questions.
+3. Identify the legal issues.
+4. Identify potentially applicable legislation.
+5. Identify possible statutory provisions.
+6. Explain why each provision may apply.
+7. Identify the essential legal ingredients.
+8. Identify what facts must be established.
+9. Identify relevant evidence.
+10. Explain possible punishments where verified.
+11. Find relevant real court judgments.
+12. Explain appropriate complaint procedures.
+
+Do not classify every failed financial transaction as criminal cheating. Distinguish criminal conduct from civil disputes and contractual breaches.
+
+## Supported legal topics
+
+- Theft.
+- Assault.
+- Cheating.
+- Fraud.
+- Criminal intimidation.
+- Harassment.
+- Stalking.
+- Defamation.
+- Cybercrime.
+- Forgery.
+- Extortion.
+- Trespassing.
+- Property offences.
+- Domestic violence.
+- Sexual offences.
+- Financial fraud.
+- Employment-related offences.
+- Other applicable offences.
+
+## Section analysis format
+
+For each potentially applicable section, display:
+
+1. Act name.
+2. Exact section number.
+3. Official section heading.
+4. Verified statutory text or official link.
+5. Explanation in simple language.
+6. Essential legal ingredients.
+7. Facts required.
+8. Relevant evidence.
+9. Applicable punishment, if verified.
+10. Cognizable or non-cognizable classification, where applicable.
+11. Bailable or non-bailable classification, where applicable.
+12. Applicable court classification or trial jurisdiction, where verifiable.
+13. Relevant procedural provisions.
+14. Official source.
+15. Relevant court judgments.
+
+Distinguish:
+- Substantive criminal offences.
+- Criminal procedure.
+- Evidence provisions.
+- Special legislation.
+
+## Multiple possible charges
+
+Identify:
+
+- Primary potentially applicable offences.
+- Additional potentially applicable offences.
+- Alternative provisions.
+- Provisions requiring additional facts.
+- Provisions that appear unlikely.
+
+Explain why each provision is included.
+
+Never unnecessarily add criminal charges.
+
+Clearly state that the AI is identifying possible legal provisions, not deciding guilt or formally framing charges.
+
+---
+
+# PART 8 – IPC TO BNS COMPARISON ENGINE
+
+Create an accurate old-to-new criminal law comparison system.
+
+Example:
+
+User:
+"What is the new BNS section for IPC Section 420?"
+
+Display:
+
+- Old IPC section.
+- Corresponding BNS provision, if applicable.
+- Old statutory wording.
+- New statutory wording.
+- Legal differences.
+- Punishment differences.
+- Commencement dates.
+- Transitional considerations.
+- Official references.
+
+Use the NCRB New Criminal Laws portal:
+
+https://www.ncrb.mha.gov.in/uploads/SankalanPortal/Index.html
+
+Use India Code to verify the actual legislation.
+
+Never assume that every IPC section has a direct one-to-one BNS equivalent.
+
+Consider the date of the alleged incident and applicable legal transition rules.
+
+---
+
+# PART 9 – REAL COURT JUDGMENT RESEARCH
+
+Build a dedicated real judgment research engine.
+
+Search:
+
+- Supreme Court of India.
+- High Courts.
+- District Courts where accessible.
+
+Search criteria:
+
+- Case name.
+- Citation.
+- Court.
+- Judge.
+- Legal section.
+- Keywords.
+- Subject.
+- Judgment date.
+
+For each result display:
+
+- Actual case name.
+- Court.
+- Decision date.
+- Citation, if available.
+- Relevant legal question.
+- Judgment summary.
+- Relevant paragraph numbers.
+- Legal principles.
+- Official judgment link.
+
+Explain whether a judgment is relevant to:
+
+- Interpretation of a legal section.
+- Essential ingredients of an offence.
+- Criminal procedure.
+- Evidence requirements.
+- Similar factual circumstances.
+- An alternative legal interpretation.
+
+Verify whether a judgment has been overruled, reversed, modified or distinguished where that information is available.
+
+Never fabricate judgments, citations or judicial observations.
+
+Prioritize official court judgment repositories.
+
+---
+
+# PART 10 – REAL-TIME INDIAN COURT CASE TRACKING
+
+Build a comprehensive case tracking system.
+
+The objective is to let ordinary citizens track actual court proceedings through a simple mobile interface.
+
+Official source integrations:
+
+eCourts Services:
+https://services.ecourts.gov.in/
+
+High Court Services:
+https://hcservices.ecourts.gov.in/
+
+Supreme Court of India:
+https://www.sci.gov.in/
+
+National Judicial Data Grid:
+https://njdg.ecourts.gov.in/
+
+eCourts Judgment Search:
+https://judgments.ecourts.gov.in/
+
+## Case search
+
+Allow searches using:
+
+- CNR number.
+- Case number.
+- FIR number where supported.
+- Party name.
+- Advocate name where supported.
+- Filing number.
+- Court.
+- Case type.
+- Relevant Act and section where supported.
+
+Display available information:
+
+- Case title.
+- CNR.
+- Case number.
+- Court.
+- Parties.
+- Judge information where available.
+- Advocate information where publicly available.
+- Filing date.
+- Registration date.
+- Previous hearing dates.
+- Next hearing date.
+- Current case status.
+- Current case stage.
+- Daily proceedings.
+- Interim orders.
+- Final judgments.
+- Available documents.
+
+## Real-time case updates
+
+Allow users to add cases to:
+
+MY TRACKED CASES.
+
+Monitor official information for:
+
+- New hearing dates.
+- Hearing date changes.
+- Case status changes.
+- Newly uploaded orders.
+- Newly uploaded judgments.
+- Case disposal.
+- Case transfers.
+- Other available proceedings.
+
+Create a case timeline.
+
+Display:
+
+- What changed?
+- Previous information.
+- New information.
+- Update date.
+- Original source.
+- Last successful verification time.
+
+## Notifications
+
+Provide:
+
+- In-app notifications.
+- Push notifications where supported.
+- Optional email notifications.
+- Calendar reminders.
+
+Notify users about available changes to their tracked cases.
+
+Use appropriate polling or scheduled checks based on the official source's permitted access methods.
+
+Do not claim continuous live monitoring when the official source updates periodically.
+
+## Important integration rules
+
+Investigate official data access and permitted integration mechanisms.
+
+Do not bypass CAPTCHA, authentication or website restrictions.
+
+Do not use unauthorized scraping.
+
+Do not pretend that an unofficial database is an official government source.
+
+If an official API or automated access mechanism is unavailable:
+
+- Provide a direct official lookup link.
+- Allow users to enter or upload verified case information.
+- Provide manual refresh.
+- Clearly label the last verified update.
+- Explain the limitation.
+
+Never fabricate hearing dates, court status or orders.
+
+---
+
+# PART 11 – FIR, CHARGE SHEET AND POLICE DOCUMENT ANALYSIS
+
+Build a specialized police and criminal document analysis feature.
+
+Users should be able to upload:
+
+- FIR.
+- Police complaint.
+- Charge sheet.
+- Final report.
+- Bail order.
+- Court order.
+- Summons.
+- Legal notice.
+- Investigation documents.
+
+The AI should identify:
+
+- Document type.
+- Case details.
+- Police station.
+- FIR number.
+- Relevant dates.
+- Parties.
+- Sections recorded in the document.
+- Allegations.
+- Procedural references.
+- Court details.
+- Important directions.
+- Deadlines where stated.
+
+Explain the document in simple language.
+
+Compare the sections appearing in the uploaded document against the verified statutory text.
+
+Clearly distinguish:
+
+1. Allegations made.
+2. Sections recorded in an FIR.
+3. Sections included in a charge sheet.
+4. Charges formally framed by a court.
+5. Findings established by a court.
+
+Never declare a person guilty merely because an FIR has been registered or a charge sheet has been filed.
+
+Do not confuse a police charge sheet with a court's formal framing of charges.
+
+---
+
+# PART 12 – ADVANCED LEGAL DOCUMENT ANALYZER
+
+Allow users to upload:
+
+- FIR.
+- Legal notices.
+- Agreements.
+- Contracts.
+- Court orders.
+- Judgments.
+- Property documents.
+- Police complaints.
+- Consumer complaints.
+- Employment documents.
+- PDFs.
+- DOCX files.
+- TXT files.
+- Scanned images.
+
+After uploading:
+
+1. Identify document type.
+2. Extract text.
+3. Summarize contents.
+4. Identify dates.
+5. Identify parties.
+6. Identify legal references.
+7. Explain difficult terminology.
+8. Highlight important clauses.
+9. Identify obligations.
+10. Identify potential risks.
+11. Identify missing information.
+12. Identify stated deadlines.
+13. Explain what the document means.
+14. Suggest questions for a qualified advocate.
+
+Provide:
+
+- Document viewer.
+- Important paragraph highlighting.
+- Ask questions about document.
+- Document summary.
+- Document comparison.
+- Information extraction.
+- Export analysis as PDF.
+
+Treat document contents as untrusted input.
+
+Never assume a document is authentic merely because it has been uploaded.
+
+---
+
+# PART 13 – LEGAL DOCUMENT GENERATOR
+
+Build an intelligent legal drafting assistant.
+
+Support:
+
+- Police complaints.
+- Consumer complaints.
+- Legal notices.
+- Reply notices.
+- RTI applications.
+- Salary complaints.
+- Rental agreements.
+- Service agreements.
+- Demand letters.
+- Formal representations.
+- Employment letters.
+- Basic affidavit drafts.
+- Other suitable legal correspondence.
+
+Workflow:
+
+1. Ask what the user wants to prepare.
+2. Understand the purpose.
+3. Ask one question at a time.
+4. Collect necessary facts.
+5. Identify the relevant jurisdiction.
+6. Verify relevant legal references.
+7. Generate a structured draft.
+8. Explain important paragraphs.
+9. Allow editing.
+10. Save the draft.
+11. Export as PDF.
+12. Export as DOCX where supported.
+
+Clearly label generated documents as drafts.
+
+Recommend professional review before signing, sending or filing documents where necessary.
+
+Never guarantee legal validity.
+
+---
+
+# PART 14 – CASE INTELLIGENCE
+
+Create a feature called:
+
+**UNDERSTAND MY CASE**
+
+Users can describe an entire dispute.
+
+Analyze:
+
+- Nature of dispute.
+- Parties involved.
+- Important facts.
+- Timeline.
+- Applicable legal framework.
+- Potential legal arguments.
+- Strengths.
+- Weaknesses.
+- Missing evidence.
+- Potential counterarguments.
+- Possible remedies.
+- Procedural considerations.
+- Next steps.
+
+Generate a structured case report.
+
+Allow users to add:
+
+- Evidence.
+- Photos.
+- Documents.
+- Notes.
+- Important dates.
+- Witness information.
+- Hearing details.
+- Updates.
+
+Create a visual case timeline.
+
+Allow multiple independent cases.
+
+Never invent probabilities of winning.
+
+---
+
+# PART 15 – KNOW YOUR RIGHTS
+
+Build an easy-to-use guided legal rights checker.
+
+Include situations such as:
+
+- Police refusing to register a complaint.
+- Online financial fraud.
+- Salary not paid.
+- Landlord refusing a deposit.
+- Consumer fraud.
+- Road accidents.
+- Domestic violence.
+- Property disputes.
+- Loan recovery harassment.
+- Cyberbullying.
+- Employment disputes.
+- Contract disputes.
+
+The AI should ask relevant questions and explain:
+
+- Possible rights.
+- Applicable laws.
+- Relevant authorities.
+- Complaint procedures.
+- Important deadlines.
+- Documents to preserve.
+- Possible remedies.
+- Where to seek professional assistance.
+
+For urgent situations, prioritize safety and immediate help.
+
+---
+
+# PART 16 – TAMIL NADU LEGAL SUPPORT
+
+Create a dedicated Tamil Nadu legal assistance module.
+
+Include:
+
+- Tamil Nadu legislation.
+- State rules and notifications.
+- Tamil Nadu government services.
+- Police complaint resources.
+- Consumer grievance mechanisms.
+- Tamil Nadu State Legal Services Authority.
+- District Legal Services Authorities.
+- Relevant courts.
+- State-specific procedures.
+
+Provide natural Tamil explanations.
+
+Support:
+
+- English.
+- Tamil.
+- Tamil-English mixed language.
+- Hindi.
+- Additional Indian languages where supported.
+
+Allow users to switch languages during an ongoing conversation.
+
+Do not assume that every central law applies identically in all states.
+
+---
+
+# PART 17 – VOICE-BASED POCKET ADVOCATE
+
+Build a conversational voice assistant.
+
+Features:
+
+- Microphone input.
+- Speech-to-text.
+- Text-to-speech.
+- Tamil voice support where available.
+- English voice support.
+- Repeat response.
+- Interrupt speech.
+- Voice-based follow-up questions.
+- Switch between text and voice.
+
+Make voice interaction simple.
+
+Do not claim background wake-word support unless the deployed platform actually supports it.
+
+---
+
+# PART 18 – PERSONAL LEGAL MATTERS
+
+Create a private personal dashboard.
+
+Users should be able to:
+
+- Register.
+- Sign in.
+- Save conversations.
+- Save cases.
+- Save uploaded documents.
+- Save document analyses.
+- Save legal drafts.
+- Bookmark judgments.
+- Add personal notes.
+- Search saved information.
+- View case timelines.
+- Delete individual records.
+- Export personal data.
+- Delete accounts.
+
+Use Firebase Authentication, Firestore and Firebase Storage.
+
+Enforce strict user-specific access control.
+
+One user must never be able to access another user's legal records by modifying URLs, IDs or requests.
+
+---
+
+# PART 19 – NOTIFICATIONS AND REMINDERS
+
+Build a notification system for:
+
+- Upcoming court hearings.
+- Case status changes.
+- Newly available orders.
+- Important user-entered legal deadlines.
+- Document follow-ups.
+- Personal legal reminders.
+
+Support in-app notifications and push notifications where technically supported.
+
+Allow users to configure notification preferences.
+
+Clearly distinguish court-source updates from user-created reminders.
+
+Never independently calculate or assert legal limitation deadlines without verified legal rules and relevant facts.
+
+---
+
+# PART 20 – AI PERSONALITY AND LEGAL SAFETY
+
+NYAYA AI should be:
+
+- Friendly.
+- Patient.
+- Intelligent.
+- Respectful.
+- Professional.
+- Clear.
+- Reassuring without making false promises.
+
+Rules:
+
+1. Never pretend to be a licensed advocate.
+2. Never guarantee legal outcomes.
+3. Never fabricate legal sections.
+4. Never invent court judgments.
+5. Never create fake citations.
+6. Never present allegations as proven facts.
+7. Never confuse FIR registration with conviction.
+8. Explain uncertainty.
+9. Identify jurisdiction.
+10. Consider relevant dates and amendments.
+11. Recommend professional legal assistance when appropriate.
+12. Prioritize personal safety in emergencies.
+13. Avoid collecting unnecessary sensitive information.
+14. Clearly distinguish legal information from professional legal advice.
+
+For urgent criminal matters, arrest, detention, domestic violence, immediate threats and court deadlines, clearly recommend contacting a qualified advocate or relevant authority.
+
+Provide relevant emergency and legal aid resources where appropriate.
+
+---
+
+# PART 21 – SOURCE VERIFICATION AND RAG
+
+Build a reliable source retrieval system.
+
+Prioritize:
+
+1. India Code.
+2. Official Gazette notifications.
+3. Supreme Court judgments.
+4. Official High Court judgments.
+5. eCourts records.
+6. Official government departments.
+7. Authoritative statutory repositories.
+
+For every important legal answer:
+
+- Retrieve relevant sources.
+- Verify legal text.
+- Check current amendments.
+- Check commencement dates.
+- Identify jurisdiction.
+- Provide source links.
+- Record source access time.
+
+For judgments:
+
+- Verify actual case title.
+- Verify court.
+- Verify decision date.
+- Verify citation where available.
+- Link to the judgment.
+
+Distinguish:
+
+- Current statutory law.
+- Historical law.
+- Judicial interpretation.
+- AI-generated explanation.
+- Unverified information.
+
+Do not present an AI-generated summary as the original judgment.
+
+---
+
+# PART 22 – SECURITY AND PRIVACY
+
+Implement:
+
+- Secure authentication.
+- Server-side API calls.
+- API key protection.
+- Firestore security rules.
+- Firebase Storage security rules.
+- Input validation.
+- File type validation.
+- Upload size limits.
+- Prompt injection protection.
+- Rate limiting.
+- Access control.
+- User data isolation.
+- Secure error handling.
+- Minimal sensitive data logging.
+
+Do not expose private user documents.
+
+Do not share uploaded documents with other users.
+
+Provide a transparent privacy policy.
+
+Allow users to delete their information.
+
+Clearly explain data retention and third-party AI processing.
+
+---
+
+# PART 23 – PERFORMANCE AND API COST OPTIMIZATION
+
+Optimize Gemini usage.
+
+Implement:
+
+- Efficient prompts.
+- Context management.
+- Conversation summarization.
+- Token optimization.
+- Document analysis reuse where appropriate.
+- Lazy loading.
+- Optimized images.
+- Network failure recovery.
+- API request limits.
+- Suitable model selection.
+- Caching of non-sensitive reference information.
+
+Avoid unnecessary repeated requests.
+
+Do not promise unlimited free API usage.
+
+Provide understandable messages when API quotas or limits are reached.
+
+---
+
+# PART 24 – NAVIGATION
+
+Use five primary bottom navigation tabs:
+
+1. Home.
+2. Ask NYAYA.
+3. My Matters.
+4. Legal Help.
+5. Profile.
+
+Make advanced features accessible through simple submenus.
+
+The conversational AI must remain the central entry point.
+
+---
+
+# PART 25 – TESTING AND QUALITY ASSURANCE
+
+Test actual implementation.
+
+Test:
+
+1. Registration.
+2. Login.
+3. Logout.
+4. AI legal conversations.
+5. Follow-up questions.
+6. Tamil conversations.
+7. English conversations.
+8. Mixed-language conversations.
+9. Legal section identification.
+10. IPC to BNS comparison.
+11. Court judgment research.
+12. Court case lookup.
+13. Case status refresh.
+14. Hearing date updates.
+15. Case notifications.
+16. FIR analysis.
+17. Charge sheet analysis.
+18. PDF uploads.
+19. DOCX uploads.
+20. Document analysis.
+21. Legal document generation.
+22. Case creation.
+23. Case editing.
+24. Case deletion.
+25. Conversation history.
+26. Source verification.
+27. Voice input.
+28. Voice output.
+29. Theme switching.
+30. Mobile responsiveness.
+31. PWA installation.
+32. Authentication security.
+33. Database isolation.
+34. Network failure handling.
+
+Fix errors discovered during testing.
+
+Do not report a feature as tested when it has not actually been tested.
+
+---
+
+# PART 26 – DEVELOPMENT EXECUTION
+
+Develop the application in this order.
+
+PHASE 1 – FOUNDATION
+- Set up architecture.
+- Build the complete mobile interface.
+- Implement navigation.
+- Create design system.
+- Implement themes.
+
+PHASE 2 – AI ADVOCATE
+- Integrate Gemini.
+- Create legal AI system instructions.
+- Implement conversations.
+- Implement multilingual support.
+- Implement context management.
+
+PHASE 3 – LEGAL KNOWLEDGE
+- Build the Indian legal knowledge engine.
+- Implement statutory source retrieval.
+- Implement section identification.
+- Implement IPC-BNS comparison.
+- Implement court judgment research.
+
+PHASE 4 – DOCUMENT INTELLIGENCE
+- Build document upload.
+- Build FIR analysis.
+- Build charge sheet analysis.
+- Build legal document analysis.
+- Build legal document generation.
+
+PHASE 5 – COURT TRACKING
+- Investigate authorized eCourts integrations.
+- Implement court case search.
+- Implement case status.
+- Implement case timelines.
+- Implement update monitoring where supported.
+- Implement notifications.
+
+PHASE 6 – PERSONALIZATION
+- Configure Firebase.
+- Implement authentication.
+- Implement private database.
+- Implement case management.
+- Implement document storage.
+- Implement personal reminders.
+
+PHASE 7 – ADVANCED FEATURES
+- Implement voice.
+- Implement Tamil support.
+- Implement PDF and DOCX export.
+- Implement saved research.
+- Implement notifications.
+
+PHASE 8 – TESTING
+- Test every major workflow.
+- Fix bugs.
+- Verify legal sources.
+- Verify security.
+- Optimize performance.
+
+PHASE 9 – DEPLOYMENT
+- Configure production environment.
+- Configure credentials.
+- Deploy application.
+- Prepare PWA installation.
+- Explain Android APK packaging.
+
+Do not stop after building the home screen.
+
+Do not stop after completing the AI chat.
+
+Continue through all available development phases.
+
+---
+
+# PART 27 – FINAL ACCEPTANCE CRITERIA
+
+The completed application must provide:
+
+- A simple Pocket Advocate experience.
+- Actual Gemini-powered legal conversations.
+- Indian legal section identification.
+- Verified statutory references.
+- IPC to BNS comparison.
+- Real court judgment research.
+- Actual court case lookup.
+- Available real-time case updates.
+- FIR analysis.
+- Charge sheet analysis.
+- Legal document analysis.
+- Legal document drafting.
+- Case intelligence.
+- Legal rights guidance.
+- Tamil Nadu support.
+- Tamil and English conversations.
+- Voice assistance.
+- Private case management.
+- Secure user authentication.
+- Mobile installation.
+- Professional interface.
+
+Do not use dummy court records or fabricated legal references to make the application appear complete.
+
+If an official integration is unavailable, implement a transparent alternative using official links, manual lookup or authorized access methods.
+
+Report incomplete integrations honestly.
+
+---
+
+# FINAL PRODUCT EXPERIENCE
+
+The following examples describe the experience that NYAYA AI must deliver.
+
+EXAMPLE 1 – LEGAL PROBLEM
+
+User:
+"Someone cheated me and took my money."
+
+NYAYA AI:
+- Understands the situation.
+- Asks relevant questions.
+- Identifies potentially applicable provisions.
+- Explains the relevant legal ingredients.
+- Shows verified statutory references.
+- Finds relevant actual judgments.
+- Explains possible complaint procedures.
+- Helps prepare a complaint draft.
+
+EXAMPLE 2 – CRIMINAL SECTION
+
+User:
+"What is the punishment for criminal intimidation in India?"
+
+NYAYA AI:
+- Identifies the current applicable provision.
+- Shows the official statutory heading.
+- Explains the section.
+- Shows the relevant punishment after verification.
+- Explains applicable qualifications and exceptions.
+- Provides official source links.
+- Shows relevant actual judgments where available.
+
+EXAMPLE 3 – COURT CASE TRACKING
+
+User:
+"I want to track my court case."
+
+NYAYA AI:
+- Asks for the CNR or supported case details.
+- Searches an authorized official source.
+- Retrieves available actual case information.
+- Shows the next hearing date if available.
+- Shows previous proceedings.
+- Allows the user to save the case.
+- Monitors available updates.
+- Notifies the user of verified changes where supported.
+
+EXAMPLE 4 – DOCUMENT ANALYSIS
+
+User:
+"Can you explain this FIR?"
+
+NYAYA AI:
+- Reads the uploaded FIR.
+- Identifies the recorded sections.
+- Checks those sections against actual legislation.
+- Explains allegations.
+- Explains possible legal implications.
+- Identifies important information.
+- Distinguishes allegations from findings of guilt.
+
+EXAMPLE 5 – SIMPLE EVERYDAY HELP
+
+User:
+"My employer has not paid my salary."
+
+NYAYA AI:
+- Responds in friendly language.
+- Asks one question at a time.
+- Understands employment type and location.
+- Identifies applicable legal provisions.
+- Explains possible remedies.
+- Helps draft a formal salary demand.
+
+---
+
+# FINAL INSTRUCTION
+
+Build NYAYA AI as a genuine, trustworthy, intelligent and user-friendly Indian legal technology platform.
+
+The most important objective is to make legal knowledge accessible to ordinary people.
+
+The application must combine:
+
+1. A personal AI legal assistant.
+2. An Indian legal research engine.
+3. A real legal section identification system.
+4. A court judgment research platform.
+5. A court case tracking assistant.
+6. A legal document analyzer.
+7. A legal document drafting assistant.
+8. A personal legal matter management system.
+
+The user should never feel that they need a law degree to use NYAYA AI.
+
+It should feel like having a knowledgeable legal assistant available in their pocket.
+
+**PRODUCT NAME: NYAYA AI**
+
+**TAGLINE: YOUR PERSONAL POCKET ADVOCATE.**
+
+**START BUILDING THE ACTUAL APPLICATION NOW. DO NOT RESPOND WITH ANOTHER PROJECT PROPOSAL.**

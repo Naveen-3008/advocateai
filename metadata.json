@@ -1,0 +1,6 @@
+{
+  "name": "NYAYA AI",
+  "description": "Your Personal Pocket Advocate — AI-powered Indian legal assistant, section finder, document analyzer, and court case tracker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

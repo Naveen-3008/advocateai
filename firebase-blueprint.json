@@ -1,0 +1,233 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user settings and regional legal preferences for NYAYA AI.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "preferredLanguage": { "type": "string", "enum": ["EN", "TA", "TA_EN", "HI", "TE", "KN", "ML", "BN", "MR", "GU", "PA", "OR", "UR"] },
+        "jurisdictionState": { "type": "string" },
+        "hearingRemindersEnabled": { "type": "boolean" },
+        "caseStatusAlertsEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "preferredLanguage",
+        "jurisdictionState",
+        "hearingRemindersEnabled",
+        "caseStatusAlertsEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "An AI Pocket Advocate consultation thread.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "topic": { "type": "string" },
+        "languageCode": { "type": "string", "enum": ["EN", "TA", "TA_EN", "HI", "TE", "KN", "ML", "BN", "MR", "GU", "PA", "OR", "UR"] },
+        "summary": { "type": "string" },
+        "messageCount": { "type": "integer" },
+        "lastMessagePreview": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "topic", "languageCode", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message inside an AI Advocate conversation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string" },
+        "languageCode": { "type": "string", "enum": ["EN", "TA", "TA_EN", "HI", "TE", "KN", "ML", "BN", "MR", "GU", "PA", "OR", "UR"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "text", "languageCode", "createdAt", "updatedAt"]
+    },
+    "LegalMatter": {
+      "title": "LegalMatter",
+      "description": "Personal legal matter and Understand My Case intelligence dossier.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "jurisdiction": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "IN_REVIEW", "RESOLVED", "CLOSED"] },
+        "description": { "type": "string" },
+        "parties": { "type": "string" },
+        "applicableLaws": { "type": "string" },
+        "strengths": { "type": "string" },
+        "weaknesses": { "type": "string" },
+        "nextSteps": { "type": "string" },
+        "personalNotes": { "type": "string" },
+        "timelineEntries": { "type": "array" },
+        "evidenceChecklist": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "title",
+        "category",
+        "jurisdiction",
+        "status",
+        "description",
+        "timelineEntries",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TrackedCase": {
+      "title": "TrackedCase",
+      "description": "Court case tracked via official eCourts / High Court / Supreme Court reference.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "cnrNumber": { "type": "string" },
+        "caseNumber": { "type": "string" },
+        "caseTitle": { "type": "string" },
+        "courtName": { "type": "string" },
+        "courtLevel": { "type": "string", "enum": ["DISTRICT", "HIGH_COURT", "SUPREME_COURT", "TRIBUNAL"] },
+        "caseType": { "type": "string" },
+        "petitioner": { "type": "string" },
+        "respondent": { "type": "string" },
+        "advocateName": { "type": "string" },
+        "filingDate": { "type": "string" },
+        "nextHearingDate": { "type": "string" },
+        "currentStatus": { "type": "string" },
+        "currentStage": { "type": "string" },
+        "officialSourceUrl": { "type": "string" },
+        "verificationNote": { "type": "string" },
+        "lastVerifiedAtText": { "type": "string" },
+        "availableOrdersSummary": { "type": "string" },
+        "timelineLogs": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "caseNumber",
+        "caseTitle",
+        "courtName",
+        "courtLevel",
+        "currentStatus",
+        "officialSourceUrl",
+        "timelineLogs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LegalDocumentRecord": {
+      "title": "LegalDocumentRecord",
+      "description": "Saved document analysis (FIR, Charge Sheet, Notice, Contract) or legal draft.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "kind": { "type": "string", "enum": ["ANALYSIS", "DRAFT"] },
+        "documentType": { "type": "string" },
+        "sourceFileName": { "type": "string" },
+        "extractedOrDraftText": { "type": "string" },
+        "summary": { "type": "string" },
+        "identifiedSections": { "type": "string" },
+        "risksAndDeadlines": { "type": "string" },
+        "questionsForAdvocate": { "type": "string" },
+        "draftVerifiedDisclaimer": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "title",
+        "kind",
+        "documentType",
+        "extractedOrDraftText",
+        "draftVerifiedDisclaimer",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LegalReminder": {
+      "title": "LegalReminder",
+      "description": "User legal reminder or tracked case update alert.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "notes": { "type": "string" },
+        "dueDateText": { "type": "string" },
+        "sourceType": { "type": "string", "enum": ["USER_REMINDER", "CASE_UPDATE"] },
+        "linkedCaseId": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "dueDateText", "sourceType", "completed", "createdAt", "updatedAt"]
+    },
+    "LegalBookmark": {
+      "title": "LegalBookmark",
+      "description": "Bookmarked court judgment or statutory section reference.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "bookmarkType": { "type": "string", "enum": ["JUDGMENT", "SECTION"] },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "citationOrAct": { "type": "string" },
+        "summary": { "type": "string" },
+        "officialUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "bookmarkType", "title", "citationOrAct", "summary", "officialUrl", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and language/notification preferences."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "User's private AI Advocate consultation threads."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside a user's AI Advocate conversation."
+    },
+    "/users/{userId}/matters/{matterId}": {
+      "schema": { "$ref": "#/entities/LegalMatter" },
+      "description": "User's private legal matters and Understand My Case intelligence records."
+    },
+    "/users/{userId}/trackedCases/{caseId}": {
+      "schema": { "$ref": "#/entities/TrackedCase" },
+      "description": "User's tracked Indian court cases and hearing timelines."
+    },
+    "/users/{userId}/documents/{docId}": {
+      "schema": { "$ref": "#/entities/LegalDocumentRecord" },
+      "description": "User's uploaded document analyses and generated legal drafts."
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/LegalReminder" },
+      "description": "User's personal legal reminders and case update alerts."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/LegalBookmark" },
+      "description": "User's bookmarked statutory sections and court judgments."
+    }
+  }
+}
