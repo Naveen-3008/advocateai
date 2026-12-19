@@ -1,0 +1,27 @@
+# Prevent uploading Android build files, keystores, secrets, or internal assets to Vercel
+.aistudio
+.build-outputs
+.env
+.env.*
+.github
+.gradle
+app
+build.gradle.kts
+debug.keystore
+debug.keystore.base64
+firebase-blueprint.json
+firebase.json
+firestore.rules
+firestore.test.js
+gradle
+gradle.properties
+gradlew
+gradlew.bat
+local.properties
+metadata.json
+public
+settings.gradle.kts
+*.apk
+*.aab
+*.jks
+*.keystore
